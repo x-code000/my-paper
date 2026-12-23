@@ -47,3 +47,10 @@ yy=. lo+i.1+(<.2*n*%:2)-lo
 )
 echo a"0 ]1+i.20
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := 1 + Sum[2 Floor[(2 Sqrt[2] n - y)/Sqrt[3]] + 1,
+  {y, Ceiling[-Sqrt[2] n], Floor[2 Sqrt[2] n]}];
+Table[a[n], {n, 1, 20}]
+```

@@ -47,4 +47,8 @@ p=.2+i.y-1
 echo a"0 ]2+i.30
 ```
 
-Mathematica/Wolfram Language code is pending actual testing on Wolfram Cloud (local engine activation is broken); it is intentionally not included until tested.
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := Sum[If[PrimeQ[p] && PrimeQ[2 n - p], (n - p)^2, 0], {p, 2, n}];
+Table[a[n], {n, 2, 31}]
+```

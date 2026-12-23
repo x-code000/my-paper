@@ -42,3 +42,9 @@ nonn
 a=: 3 : '+/_1+2*>. (1+i._1+3*y)% %:3'
 echo a"0 ]1+i.20
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := Sum[2 Ceiling[(2 n - y)/Sqrt[3]] - 1, {y, -n + 1, 2 n - 1}];
+Table[a[n], {n, 1, 20}]
+```

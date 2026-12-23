@@ -95,3 +95,11 @@ echo octa cnt"2 0 ]1+i.8
 echo dodeca cnt"2 0 ]1+i.8
 echo icosa cnt"2 0 ]1+i.8
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+phi=(1+Sqrt[5])/2; norm[v_]:=v/Norm[v];
+solids=<|"tetra"->norm/@{{1,1,1},{1,-1,-1},{-1,1,-1},{-1,-1,1}},"cube"->norm/@{{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}},"octa"->norm/@Tuples[{1,-1},3],"dodeca"->norm/@Flatten[Table[{{0,s1,s2 phi},{s1,s2 phi,0},{s1 phi,0,s2}},{s1,{1,-1}},{s2,{1,-1}}],2],"icosa"->norm/@Join[Tuples[{1,-1},3],Flatten[Table[{{0,s1 phi,s2/phi},{s1/phi,0,s2 phi},{s1 phi,s2/phi,0}},{s1,{1,-1}},{s2,{1,-1}}],2]]|>;
+counts[normals_,m_]:=Module[{lim=2m+2,pts,vals,interior},pts=Tuples[Range[-lim,lim],3];vals=Max/@(pts.Transpose[N[normals]]);interior=Count[vals,v_/;v<m-10^-9];{interior,Count[vals,v_/;v<=m+10^-9]-interior}];
+Table[{name,Transpose[Table[counts[solids[name],m],{m,1,8}]]},{name,{"tetra","cube","octa","dodeca","icosa"}}]
+```

@@ -48,3 +48,15 @@ e=. 8+2*i. >: <.((+/ _2{.p)-8)%2
 )
 echo d"0 ]2+i.20
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := Module[{p = Prime[Range[PrimePi[2 n - 1]]], s},
+  s = Flatten[Table[p[[i]] + p[[j]], {i, Length[p]}, {j, i + 1, Length[p]}]];
+  Length[s] - Length[Union[s]]];
+d[n_] := Module[{p = Select[Prime[Range[PrimePi[2 n - 1]]], # > 2 &], s},
+  If[Length[p] < 2, 0,
+    s = Union[Flatten[Table[p[[i]] + p[[j]], {i, Length[p]}, {j, i + 1, Length[p]}]]];
+    Length[Complement[Range[8, Last[p] + p[[-2]], 2], s]]]];
+{Table[a[n], {n, 2, 21}], Table[d[n], {n, 2, 21}]}
+```

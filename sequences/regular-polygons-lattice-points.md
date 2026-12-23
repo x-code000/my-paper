@@ -72,3 +72,15 @@ echo 8 cnt"0 ]1+i.12
 echo 9 cnt"0 ]1+i.12
 echo 10 cnt"0 ]1+i.12
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+counts[k_, m_] := Module[{normals, lim, vals, interior},
+  normals = Table[{Cos[Pi/2 + Pi/k + 2 Pi j/k], Sin[Pi/2 + Pi/k + 2 Pi j/k]}, {j, 0, k - 1}];
+  lim = Floor[m/Cos[Pi/k]] + 2;
+  vals = Flatten[Table[Max[({x, y} . #) & /@ normals], {x, -lim, lim}, {y, -lim, lim}]];
+  interior = Count[vals, v_ /; v < m - 10^-9];
+  {interior, Count[vals, v_ /; v <= m + 10^-9] - interior}];
+Table[{k, Table[counts[k, m][[1]], {m, 1, 12}],
+       Table[counts[k, m][[2]], {m, 1, 12}]}, {k, 3, 10}]
+```

@@ -254,7 +254,7 @@ research claim by itself.
 
 ## J code (tested with J 9.6)
 
-Coefficient lists are $[a_0,\dots,a_d]$. The verbs `enc` and `dec` implement the bijection of §2; they were run before publication and round-trip the first 500 positive integers, with `enc 1 1` giving 19 ($x+1$), `enc _3 2 _1` giving 1581 ($-x^2+2x-3$), and `enc 0 0 0 0 6` giving 16793617 ($6x^4$). Mathematica/Wolfram Language code is pending actual testing on Wolfram Cloud and is intentionally not included until tested.
+Coefficient lists are $[a_0,\dots,a_d]$. The verbs `enc` and `dec` implement the bijection of §2; they were run before publication and round-trip the first 500 positive integers, with `enc 1 1` giving 19 ($x+1$), `enc _3 2 _1` giving 1581 ($-x^2+2x-3$), and `enc 0 0 0 0 6` giving 16793617 ($6x^4$).
 
 ```j
 zig=: 3 : '(2*|y)-(y<0)'
@@ -294,4 +294,33 @@ echo <@dec"0 ]1+i.20
 echo +/ (enc@dec)"0 ]1+i.500
 echo +/ (1+i.500)=(enc@dec)"0 ]1+i.500
 exit 0
+```
+
+## Mathematica / Wolfram Language code (tested)
+```wolfram
+zigzag[a_] := If[a >= 0, 2 a, -2 a - 1];
+unzigzag[b_] := If[EvenQ[b], b/2, -(b + 1)/2];
+zigzagNonzero[a_] := If[a > 0, 2 a - 2, -2 a - 1];
+unzigzagNonzero[b_] := If[EvenQ[b], b/2 + 1, -(b + 1)/2];
+interleave[seq_] := Module[{k = Length[seq]},
+  Sum[If[BitGet[seq[[i]], j] == 1, 2^(j k + i - 1), 0],
+    {i, k}, {j, 0, Max[IntegerLength[#, 2] & /@ seq]}]];
+deinterleave[t_, k_] :=
+  Table[Sum[If[BitGet[t, j k + i - 1] == 1, 2^j, 0],
+    {j, 0, IntegerLength[t, 2]}], {i, k}];
+encode[c_List] := Module[{cc = c, d, seq},
+  While[Length[cc] > 1 && Last[cc] == 0, cc = Most[cc]];
+  If[cc == {0}, 1,
+    d = Length[cc] - 1;
+    seq = Join[zigzag /@ Most[cc], {zigzagNonzero[Last[cc]]}];
+    2^d (2 interleave[seq] + 1) + 1]];
+decode[n_] := If[n == 1, {0},
+  Module[{d = IntegerExponent[n - 1, 2], t, seq},
+    t = ((n - 1)/2^d - 1)/2;
+    seq = deinterleave[t, d + 1];
+    Join[unzigzag /@ Most[seq], {unzigzagNonzero[Last[seq]]}]]];
+{Table[decode[n], {n, 1, 20}],
+ encode /@ {{0}, {1}, {-1}, {1, 1}, {-3, 2, -1}, {0, 0, 0, 0, 6}},
+ decode /@ {100, 10^6},
+ And @@ Table[encode[decode[n]] == n, {n, 1, 5000}]}
 ```

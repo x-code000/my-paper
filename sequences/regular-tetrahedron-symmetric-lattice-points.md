@@ -28,3 +28,9 @@ print([a(n) for n in range(1, 8)])
 a=: 3 : '2+8**:y'
 echo a"0 ]1+i.7
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := 8 n^2 + 2;
+Table[a[n], {n, 1, 7}]
+```

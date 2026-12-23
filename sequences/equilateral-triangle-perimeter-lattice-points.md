@@ -37,3 +37,9 @@ nonn, easy
 a=: 3 : '2+2*<.y*%:3'
 echo a"0 ]1+i.30
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := 2 Floor[Sqrt[3] n] + 2;
+Table[a[n], {n, 1, 30}]
+```

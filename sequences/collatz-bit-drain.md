@@ -50,3 +50,14 @@ s
 )
 echo a"0 ]1+i.30
 ```
+
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := Module[{s = 0, m = n, x, v},
+  While[m > 1,
+    If[OddQ[m],
+      x = 3 m + 1; v = IntegerExponent[x, 2]; s += v - 1; m = x/2^v,
+      m = m/2]];
+  s];
+Table[a[n], {n, 1, 30}]
+```

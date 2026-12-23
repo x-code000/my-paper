@@ -38,4 +38,8 @@ Evaluation 23 Dec 2026: ChatGPT overall 5.8, OEIS 8; Claude 4.5, OEIS 6; Qwen4-M
 OEIS submission package prepared; queued after A398828 and the triangle sequence. Not yet submitted.
 Crossrefs: A000040, A049880, A061781.
 
-Mathematica/Wolfram Language code is pending actual testing on Wolfram Cloud (local engine activation is broken); it is intentionally not included until tested.
+## Mathematica / Wolfram Language (tested)
+```wolfram
+a[n_] := Length[Union[Table[Prime[i] + Prime[n + 1 - i], {i, n}]]];
+{Table[a[n], {n, 1, 30}], a /@ {100, 200, 500, 1000, 10000}}
+```
