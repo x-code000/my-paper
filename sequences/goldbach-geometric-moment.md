@@ -27,11 +27,6 @@ def a(n):
 print([a(n) for n in range(2, 32)])
 ```
 
-## Wolfram Language
-```wolfram
-a[n_] := Sum[If[PrimeQ[p] && PrimeQ[2 n - p], (n - p)^2, 0], {p, 2, n}];
-Table[a[n], {n, 2, 31}]
-```
 
 ## Notes
 - a(n) = 0 iff the only Goldbach partition of 2n is n + n with n prime
@@ -42,3 +37,14 @@ Table[a[n], {n, 2, 31}]
 - OEIS search on 2026-12-21 for these terms found no matching sequence.
 - Status: code verified in Google Colab on 2026-12-21 (output matched exactly);
   stored on GitHub as Markdown. Not yet submitted to OEIS (account approval pending).
+
+## J (tested with J 9.6)
+```j
+a=: 3 : 0
+p=.2+i.y-1
++/(*:y-p)*(1 p:p)*1 p:(2*y)-p
+)
+echo a"0 ]2+i.30
+```
+
+Mathematica/Wolfram Language code is pending actual testing on Wolfram Cloud (local engine activation is broken); it is intentionally not included until tested.

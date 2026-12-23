@@ -61,3 +61,37 @@ for name, normals in solids.items():
     print(name, [counts(normals, m)[0] for m in range(1, 9)])
     print(name, [counts(normals, m)[1] for m in range(1, 9)])
 ```
+
+## J (tested with J 9.6)
+```j
+mp=: +/ . *
+phi=. -:1+%:5
+sgn=. _1 1
+pairs=. ,/ sgn ,."0/ sgn
+triples=. 8 3$_1 _1 _1 _1 _1 1 _1 1 _1 _1 1 1 1 _1 _1 1 _1 1 1 1 _1 1 1 1
+tetra=. |: 1 1 1 , _1 _1 1 , _1 1 _1 ,: 1 _1 _1
+id=. 3 3$1 0 0 0 1 0 0 0 1
+cube=. |: id,-id
+octa=. |: triples
+d1=. 0 ,. pairs *"1 ]1,phi
+d2=. (0{"1 pairs) ,. 0 ,. phi*1{"1 pairs
+dodeca=. |: d1,(1 2 0{"1 d1),2 0 1{"1 d1
+i2=. 0 ,. pairs *"1 ]phi,1%phi
+i3=. (0{"1 pairs) ,. 0 ,. (1%phi)*1{"1 pairs
+icosa=. |: triples,i2,(1 2 0{"1 i2),2 0 1{"1 i2
+cnt=: 4 : 0
+nrm=. x %"1 %: +/ *:x
+m=.y
+lim=.2+3*m
+g=.(-lim)+i.1+2*lim
+pts=. ,/ ,/ >{g;g;g
+v=. >./"1 pts mp nrm
+in=. +/v<m-1e_9
+in,(+/v<:m+1e_9)-in
+)
+echo tetra cnt"2 0 ]1+i.8
+echo cube cnt"2 0 ]1+i.8
+echo octa cnt"2 0 ]1+i.8
+echo dodeca cnt"2 0 ]1+i.8
+echo icosa cnt"2 0 ]1+i.8
+```

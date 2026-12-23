@@ -36,3 +36,14 @@ print([a(n) for n in range(1, 21)])
 
 ## Keywords
 nonn
+
+## J (tested with J 9.6)
+```j
+a=: 3 : 0
+n=.y
+lo=. >. -n*%:2
+yy=. lo+i.1+(<.2*n*%:2)-lo
+1++/1+2*<.((2*n*%:2)-yy)% %:3
+)
+echo a"0 ]1+i.20
+```

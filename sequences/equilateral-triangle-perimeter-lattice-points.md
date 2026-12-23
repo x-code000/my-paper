@@ -31,3 +31,9 @@ print([a(n) for n in range(1, 31)])
 
 ## Keywords
 nonn, easy
+
+## J (tested with J 9.6)
+```j
+a=: 3 : '2+2*<.y*%:3'
+echo a"0 ]1+i.30
+```

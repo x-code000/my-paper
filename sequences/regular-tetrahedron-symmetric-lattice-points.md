@@ -22,3 +22,9 @@ def a(n):
 
 print([a(n) for n in range(1, 8)])
 ```
+
+## J (tested with J 9.6)
+```j
+a=: 3 : '2+8**:y'
+echo a"0 ]1+i.7
+```

@@ -251,3 +251,47 @@ research claim by itself.
 - Morton order (Z-order curve), bit interleaving (classical computing).
 - Countability of $\mathbb{Z}[x]$ and of algebraic numbers (standard
   set theory / algebra texts).
+
+## J code (tested with J 9.6)
+
+Coefficient lists are $[a_0,\dots,a_d]$. The verbs `enc` and `dec` implement the bijection of §2; they were run before publication and round-trip the first 500 positive integers, with `enc 1 1` giving 19 ($x+1$), `enc _3 2 _1` giving 1581 ($-x^2+2x-3$), and `enc 0 0 0 0 6` giving 16793617 ($6x^4$). Mathematica/Wolfram Language code is pending actual testing on Wolfram Cloud and is intentionally not included until tested.
+
+```j
+zig=: 3 : '(2*|y)-(y<0)'
+lead=: 3 : '((2*|y)-2)+(y<0)'
+enc=: 3 : 0
+if. 0=+/|y do. 1 return. end.
+d=. <:#y
+b=. (zig }:y),lead {:y
+B=. 1+<.2^.(>./b,1)
+bits=. 0< (2^i.B) (17 b.)/ b
+T=. 2x #. |. ,bits
+1x+(2x^d)*(1+2*T)
+)
+dec=: 3 : 0
+if. 1=y do. 0 return. end.
+n=. <:y
+d=. 0
+while. 0=2|n do. n=.n%2 [ d=.d+1 end.
+T=. <.n%2
+k=.1+d
+bits=. #: T
+pad=. (k*>. (#bits)%k)-#bits
+bits=. (pad#0),bits
+bm=. |. |: ((((#bits)%k),k) $ bits)
+b=. 2 #. bm
+a=. (3 : '(1-2*(2|y))*<.(y+2|y)%2')"0 }:b
+la=. <. -: 2+{:b
+if. 2|{:b do. la=. -la end.
+a,la
+)
+echo enc 1 1
+echo enc _3 2 _1
+echo enc 0 0 0 0 6
+echo dec 19
+echo dec 1581
+echo <@dec"0 ]1+i.20
+echo +/ (enc@dec)"0 ]1+i.500
+echo +/ (1+i.500)=(enc@dec)"0 ]1+i.500
+exit 0
+```

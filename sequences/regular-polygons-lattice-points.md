@@ -48,3 +48,27 @@ for k in range(3, 11):
     print(k, [counts(k, m)[0] for m in range(1, 13)])
     print(k, [counts(k, m)[1] for m in range(1, 13)])
 ```
+
+## J (tested with J 9.6)
+```j
+mp=: +/ . *
+cnt=: 4 : 0
+k=.x [ m=.y
+ang=. (o.1)*(1%2)+(1%k)+2*(i.k)%k
+nrm=. (2 o.ang),:1 o.ang
+lim=.2+<.m%2 o.(o.1)%k
+g=.(-lim)+i.1+2*lim
+pts=. ,/ g ,."0/ g
+v=. >./"1 pts mp nrm
+in=. +/v<m-1e_9
+in,(+/v<:m+1e_9)-in
+)
+echo 3 cnt"0 ]1+i.12
+echo 4 cnt"0 ]1+i.12
+echo 5 cnt"0 ]1+i.12
+echo 6 cnt"0 ]1+i.12
+echo 7 cnt"0 ]1+i.12
+echo 8 cnt"0 ]1+i.12
+echo 9 cnt"0 ]1+i.12
+echo 10 cnt"0 ]1+i.12
+```

@@ -10,3 +10,41 @@ Refinement D(n) (Qwen proposal): even integers in [8,P+Q] not representable as p
 Terms n=2..21: 0,0,0,0,0,1,1,1,1,1,1,1,1,3,2,2,2,3,3,3 verified by our computation.
 Evaluation: ChatGPT overall 4.3/10, OEIS suitability 7/10; Claude overall 3/10, OEIS 4/10.
 Improvements: start n=3, re-index by number of odd primes, study missing set, extend terms, compare A334810.
+
+## Python (tested)
+```python
+from sympy import primerange
+
+def a(n):
+    p = list(primerange(2, 2 * n))
+    s = [p[i] + p[j] for i in range(len(p)) for j in range(i + 1, len(p))]
+    return len(s) - len(set(s))
+
+def D(n):
+    p = list(primerange(3, 2 * n))
+    if len(p) < 2:
+        return 0
+    s = {p[i] + p[j] for i in range(len(p)) for j in range(i + 1, len(p))}
+    return sum(1 for e in range(8, p[-1] + p[-2] + 1, 2) if e not in s)
+
+print([a(n) for n in range(2, 22)])
+print([D(n) for n in range(2, 22)])
+```
+
+## J (tested with J 9.6)
+```j
+a=: 3 : 0
+p=. (p: i.2*y) #~ (p: i.2*y)<2*y
+u=. (,</~i.#p) # ,p+/p
+(#u)-#~.u
+)
+echo a"0 ]2+i.20
+d=: 3 : 0
+p=. (p: i.2*y) #~ ((p: i.2*y)<2*y)*2< p: i.2*y
+if. 2>#p do. 0 return. end.
+s=. ~. (,</~i.#p) # ,p+/p
+e=. 8+2*i. >: <.((+/ _2{.p)-8)%2
+# e -. s
+)
+echo d"0 ]2+i.20
+```
