@@ -23,17 +23,28 @@ The first 16 terms above were computed by direct free reduction
 (Python, `seq521.py`); J (`seq521.ijs`) independently reproduced the
 first 13 terms.
 
-## Observed recurrence (conjecture, not proved)
+## Proved recurrence
 
-For every directly computed `n = 4..15`,
+For every `n >= 4`,
 
 `a(n) = 4a(n-1) - 5a(n-2) + 4a(n-3) - 2a(n-4)`.
 
+This was proved on 2026-12-30 by a boundary certificate: cancellation
+between adjacent length-4 blocks is at most 2 letters, and the total
+trim of any block is at most 3, so no block vanishes and boundary
+cancellations do not cascade. Pair counts grouped by cancellation
+class (0, 1, 2) then obey a finite linear system. The onset is exactly
+`n = 4`: the formula first computes `a(4) = 118` from
+`a(0..3) = 1, 4, 16, 46`. The recurrence order is exactly 4
+(Hankel determinant 1728).
+
 The characteristic polynomial factors as
 `(x-1)(x^3-3x^2+2x-2)`; its largest root is approximately
-`2.5213797068`, matching the observed growth ratio.
-Terms beyond `a(15)` generated from this recurrence in the code are
-therefore conjectural until the recurrence is proved.
+`2.5213797068`, the growth rate. Terms beyond `a(15)` generated from
+this recurrence are therefore exact, and were independently checked
+against direct reduction. The same boundary-certificate template
+certified 361 of the 604 scanned candidates (110 with a later onset);
+the remaining 243 fitted recurrences are still conjectures.
 
 ## Cancellation amount
 
@@ -66,6 +77,14 @@ so the two candidates are siblings, not independent discoveries.
 
 ## Status
 
-Draft only. Not submitted to OEIS. Queue position: after A398828
-(pending approval), the triangle sequence, the prime-pair package and
-the constant-deviation sequence.
+Not submitted to OEIS yet; originality will be rechecked immediately
+before submission. Queue position: after A398828 (pending approval),
+the triangle sequence, the prime-pair package and the
+constant-deviation sequence.
+
+The proved recurrence was published on 2026-12-31:
+[Wolfram Community](https://community.wolfram.com/t/signed-l-system-sequence-521/28960/5),
+[Reddit r/CasualMath](https://www.reddit.com/r/CasualMath/comments/1yy2su9/signed_lsystem_sequence_521_recurrence_now_proved/),
+and the FoxCode Facebook page.
+
+Prepared with AI assistance and human review.
